@@ -1,0 +1,16 @@
+[
+  {
+    "variety": "Bio-Gen Wheat v4",
+    "score": "98%",
+    "advisory": "Increase irrigation within 24 hours.",
+    "conditions": "High Heat Resistance",
+    "description": "Optimized for arid climates with 42°C peak tolerance. Stabilized protein chains ensure harvest yield even during extended heatwaves."
+  },
+  {
+    "variety": "Quantum Corn X",
+    "score": "92%",
+    "advisory": "Optimize planting cycles to avoid Wednesday thermal variance.",
+    "conditions": "Low Water Requirement",
+    "description": "Molecularly engineered for efficient nitrogen uptake. Maintains structural integrity under 30% reduction in hydration cycles."
+  }
+]

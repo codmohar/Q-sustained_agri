@@ -1,0 +1,16 @@
+{
+  "id": "usr_001",
+  "name": "Dr. Arjun Sharma",
+  "email": "arjun.sharma@qbcrp.org",
+  "role": "Senior Climate Scientist",
+  "organization": "QBCRP Research Institute",
+  "location": "New Delhi, India",
+  "avatar_url": "",
+  "join_date": "March 2023",
+  "stats": {
+    "analyses_run": 2847,
+    "alerts_resolved": 143,
+    "recommendations_applied": 89,
+    "co2_saved_tonnes": 47.3
+  }
+}

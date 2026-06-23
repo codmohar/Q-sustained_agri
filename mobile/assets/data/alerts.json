@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Drought Warning",
+    "probability": "91%",
+    "timeline": "Expected in 7 Days",
+    "severity": "HIGH",
+    "timestamp": "10:45 AM Today",
+    "status": "active"
+  },
+  {
+    "title": "Sudden Frost Alert",
+    "probability": "76%",
+    "timeline": "Zone 4B",
+    "severity": "MEDIUM",
+    "timestamp": "03:00 AM Today",
+    "status": "active"
+  },
+  {
+    "title": "Heavy Rainfall Cleared",
+    "probability": "10%",
+    "timeline": "All Zones",
+    "severity": "LOW",
+    "timestamp": "Yesterday",
+    "status": "resolved"
+  }
+]

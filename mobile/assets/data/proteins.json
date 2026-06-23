@@ -1,0 +1,34 @@
+[
+  {
+    "id": "SEED-RY-402",
+    "name": "Bio-Gen Wheat v4",
+    "genetic_mod": "CRY-1 Protein Splice [Resilience+]",
+    "stability": "94.2%",
+    "heat_tolerance": 88,
+    "yield": "12.4 T/Ha"
+  },
+  {
+    "id": "SEED-MX-982",
+    "name": "Quantum Corn X",
+    "genetic_mod": "Enhanced Osmo-Regulation Alpha",
+    "stability": "89.8%",
+    "heat_tolerance": 72,
+    "yield": "11.1 T/Ha"
+  },
+  {
+    "id": "SEED-BT-112",
+    "name": "Beta Polymer Corn",
+    "genetic_mod": "Beta-Glucan Polymer Shield",
+    "stability": "76.5%",
+    "heat_tolerance": 54,
+    "yield": "9.8 T/Ha"
+  },
+  {
+    "id": "CONTROL-W-01",
+    "name": "Native Wheat",
+    "genetic_mod": "Native Wild-type (Non-modified)",
+    "stability": "22.4%",
+    "heat_tolerance": 12,
+    "yield": "2.1 T/Ha"
+  }
+]

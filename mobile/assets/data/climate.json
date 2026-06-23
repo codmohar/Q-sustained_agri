@@ -1,0 +1,28 @@
+{
+  "location": "New Delhi, India",
+  "temperature": 38.4,
+  "humidity": 72.0,
+  "rainfall": 12.3,
+  "uv_index": 8.5,
+  "wind_speed": 18.2,
+  "condition": "Partly Cloudy",
+  "risk_level": "High",
+  "risk_score": 78,
+  "hourly": [
+    {"time": "06:00", "temperature": 34.1, "humidity": 80},
+    {"time": "09:00", "temperature": 36.8, "humidity": 75},
+    {"time": "12:00", "temperature": 38.4, "humidity": 72},
+    {"time": "15:00", "temperature": 40.2, "humidity": 68},
+    {"time": "18:00", "temperature": 37.9, "humidity": 71},
+    {"time": "21:00", "temperature": 34.5, "humidity": 78}
+  ],
+  "daily": [
+    {"day": "Mon", "high": 40.2, "low": 28.1, "condition": "Sunny",         "risk_level": "Critical"},
+    {"day": "Tue", "high": 38.5, "low": 27.8, "condition": "Partly Cloudy", "risk_level": "High"},
+    {"day": "Wed", "high": 35.3, "low": 26.4, "condition": "Cloudy",        "risk_level": "Moderate"},
+    {"day": "Thu", "high": 33.1, "low": 25.9, "condition": "Rainy",         "risk_level": "Moderate"},
+    {"day": "Fri", "high": 31.2, "low": 24.5, "condition": "Thunderstorm",  "risk_level": "High"},
+    {"day": "Sat", "high": 29.8, "low": 23.2, "condition": "Rainy",         "risk_level": "Low"},
+    {"day": "Sun", "high": 32.4, "low": 24.8, "condition": "Partly Cloudy", "risk_level": "Moderate"}
+  ]
+}
