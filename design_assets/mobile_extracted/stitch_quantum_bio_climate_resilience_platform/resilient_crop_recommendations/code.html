@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QBCRP | AI Crop Resilience Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "warning-amber": "#F59E0B",
+                    "surface-variant": "#e0e3e5",
+                    "quantum-indigo": "#1E1B4B",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-dim": "#d8dadc",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#e3dfff",
+                    "on-primary": "#ffffff",
+                    "primary": "#070235",
+                    "outline-variant": "#c8c5d0",
+                    "secondary-fixed-dim": "#4ae176",
+                    "emergency-red": "#EF4444",
+                    "on-secondary-fixed": "#002109",
+                    "on-background": "#191c1e",
+                    "secondary-container": "#6bff8f",
+                    "on-secondary-fixed-variant": "#005321",
+                    "tertiary": "#02003c",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#07006c",
+                    "tertiary-container": "#09007e",
+                    "surface-container": "#eceef0",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#47464f",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed": "#181445",
+                    "data-blue": "#0EA5E9",
+                    "resilience-green": "#22C55E",
+                    "secondary-fixed": "#6bff8f",
+                    "surface-container-low": "#f2f4f6",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1e1b4b",
+                    "primary-fixed-dim": "#c4c1fb",
+                    "on-primary-fixed-variant": "#444173",
+                    "secondary": "#006e2f",
+                    "on-primary-container": "#8683ba",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#c4c1fb",
+                    "outline": "#787680",
+                    "on-surface": "#191c1e",
+                    "surface-tint": "#5b598c",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#767aff",
+                    "on-secondary-container": "#007432"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "max-width": "1440px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "data-display": ["JetBrains Mono"],
+                    "data-label": ["JetBrains Mono"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["13px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                    "data-display": ["20px", {"lineHeight": "1.0", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                    "data-label": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f7f9fb; font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { backdrop-filter: blur(8px); background-color: rgba(255, 255, 255, 0.8); border: 1px solid #e2e8f0; }
+        .data-grid-pattern { background-image: radial-gradient(#1E1B4B 0.5px, transparent 0.5px); background-size: 24px 24px; opacity: 0.05; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased mb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile py-base md:px-margin-desktop h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photography shot of a high-tech agricultural laboratory with petri dishes containing vibrant green seedlings. The lighting is sterile and blue-tinted, creating a clinical, scientific precision. High-contrast white surfaces and stainless steel textures emphasize the Agri-Tech Future theme of quantum computing meeting rugged agriculture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkmXCLq5zsawTDY9HdCTJCXUDDcOhw-Mcmt7evaPWJ2sMbTgtaKJbnPQpbJoJKC3oEVfV8qNgIlJwlfULDKBP2DU7pu1vFIWwA6qbDnoueYJo2N6wcjHfuLsgEfFs7GaVk-oKtUWnZXZ1MKRHrditHIRNtzVaI22hzluBY4ngFxxvIx7KvfLTvbL_lIVncZp5Rl0carqImx_XC3j9Ar_dtNMepPqOgZJsZYj1lZ5ttGVCQ8p9Ha5VVGYGrSQfUiQuUkbzrdg6WKrQ"/>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-quantum-indigo">Agri-Tech Future</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined">sync</span>
+</button>
+</header>
+<main class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop pt-8 pb-12 space-y-8 relative">
+<!-- Background Decoration -->
+<div class="fixed inset-0 data-grid-pattern pointer-events-none -z-10"></div>
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-data-label text-data-label text-quantum-indigo uppercase tracking-widest mb-2 block">Stability Analysis System</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">AI Crop Resilience Engine</h2>
+</div>
+<div class="flex gap-2">
+<div class="px-4 py-2 bg-surface-container-highest rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-resilience-green" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-sm text-label-sm">Active Monitoring</span>
+</div>
+</div>
+</section>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Recommendations List (Bento Col 1-7) -->
+<div class="md:col-span-7 space-y-gutter">
+<h3 class="font-data-label text-data-label text-on-surface-variant uppercase">Recommended Varieties</h3>
+<!-- Recommendation Card 1 -->
+<div class="bg-white border border-indigo-100 rounded-xl p-6 shadow-sm flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A detailed digital illustration of a single stalk of genetically optimized wheat, glowing with a soft internal bio-luminescence. The background is a deep navy tech-grid. The lighting is crisp, highlighting the crystalline structure of the grains, evoking high-precision quantum biology and climate resilience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVP72TBH2tFqPTtA50gTPMVy3Zby7gkY2hWI1xSzqte7U_JfUcQqeUTAXNhCBrt_dYwZH1jR3Yge1IxQBBn4wQnjzD5t6wLXawjkvxxKHplcuf6UcQBW-McoEhIdxlqXzvCzCWAIhTHu2g6l7O5h0URbNsni6TE1E4B9bDNCIFUXp4AAC5SF5_swJu-lKBHtaN_HVrMYlXRif1fE6Aq08KwI5YZckO_pdEQ1ODX_GX4IO8dtYy5Z_CXX3JQTKdk5wFOEHtDJ7BdZ8"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md-mobile text-quantum-indigo">Bio-Gen Wheat v4</h4>
+<div class="text-right">
+<span class="font-data-display text-data-display text-resilience-green">98%</span>
+<p class="font-data-label text-[10px] text-on-surface-variant uppercase">Resilience Score</p>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded uppercase">High Heat Resistance</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded uppercase">UV-A Filtered</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Optimized for arid climates with 42°C peak tolerance. Stabilized protein chains ensure harvest yield even during extended heatwaves.</p>
+</div>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="bg-white border border-indigo-100 rounded-xl p-6 shadow-sm flex flex-col md:flex-row gap-6 hover:shadow-md transition-shadow">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up of a corn kernel rendered in a futuristic 3D style, showing transparent outer layers revealing intricate, circuit-like biological patterns. The color palette is dominated by deep indigo and vibrant emerald green. High-tech, corporate-minimalist aesthetic for agricultural biotechnology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzQXEDqhsRKq9F8xPWC0ddmbdQ1kqfOi79gs3KedQZTgfP-sJifkEVo4fUM-nD1mbEB3C_9QGKAfGDDbnXBC6aefFRP-a7hUfd3MnaD0vmDlA0nKV9OfXMMMjbeisn-wWliF5D1NwpujahmzGus_GtaQaa_6f7S41oa3VHJRQbpe2dKsgCvw5e2Yu4Mb3X60TsPksoNNV8id-a3V-Drioz5VTVyq2XuQ6tct9gyWSqmS_5DmQT8NsmPEEIC9HC71-BrVLXL292_J8"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md-mobile text-quantum-indigo">Quantum Corn X</h4>
+<div class="text-right">
+<span class="font-data-display text-data-display text-data-blue">92%</span>
+<p class="font-data-label text-[10px] text-on-surface-variant uppercase">Resilience Score</p>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase">Low Water Requirement</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded uppercase">Fast Cycle</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Molecularly engineered for efficient nitrogen uptake. Maintains structural integrity under 30% reduction in hydration cycles.</p>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-quantum-indigo text-white py-4 px-8 rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-primary-container active:scale-95 transition-all shadow-lg shadow-indigo-200">
+<span class="material-symbols-outlined">verified_user</span>
+                    Apply Recommendation to Farm Plan
+                </button>
+</div>
+<!-- Protein Stability Chart (Bento Col 8-12) -->
+<div class="md:col-span-5 space-y-gutter">
+<h3 class="font-data-label text-data-label text-on-surface-variant uppercase">Protein Stability Matrix</h3>
+<div class="bg-white border border-indigo-100 rounded-xl p-6 shadow-sm h-full flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Response to +2°C Shift</p>
+<p class="font-headline-md text-headline-md-mobile text-quantum-indigo">Minimal Degrade</p>
+</div>
+<span class="material-symbols-outlined text-warning-amber text-3xl">thermostat</span>
+</div>
+<!-- Visual Chart Component -->
+<div class="flex-grow relative bg-surface-container-lowest rounded-lg border border-outline-variant p-4 overflow-hidden">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 grid grid-cols-5 grid-rows-5 pointer-events-none opacity-20">
+<div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-b border-outline"></div>
+<div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-b border-outline"></div>
+<div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-b border-outline"></div>
+<div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-r border-b border-outline"></div><div class="border-b border-outline"></div>
+<div class="border-r border-outline"></div><div class="border-r border-outline"></div><div class="border-r border-outline"></div><div class="border-r border-outline"></div><div></div>
+</div>
+<!-- Chart Lines (Simulated with SVGs) -->
+<svg class="absolute inset-0 w-full h-full p-4" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Wheat Line -->
+<path d="M 0,20 L 25,22 L 50,18 L 75,25 L 100,22" fill="none" stroke="#22C55E" stroke-width="2"></path>
+<!-- Corn Line -->
+<path d="M 0,40 L 25,45 L 50,42 L 75,55 L 100,52" fill="none" stroke="#0EA5E9" stroke-width="2"></path>
+</svg>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between">
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full bg-resilience-green"></span>
+<span class="font-data-label text-[10px]">Wheat v4</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full bg-data-blue"></span>
+<span class="font-data-label text-[10px]">Corn X</span>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 bg-tertiary-fixed-dim rounded-lg border-l-4 border-tertiary">
+<p class="font-label-sm text-label-sm text-tertiary font-bold mb-1">AI Recommendation Insight</p>
+<p class="font-body-md text-[13px] text-tertiary-container leading-snug italic">"Bio-Gen Wheat demonstrates superior protein chain stability at 44°C. Switching to this variety mitigates harvest loss risk by 22%."</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Risk Context Floating Card -->
+<div class="bg-white border border-indigo-100 rounded-xl p-6 shadow-sm md:w-2/3">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-error-container rounded-full animate-pulse">
+<span class="material-symbols-outlined text-emergency-red">warning</span>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm font-bold text-emergency-red uppercase">Local Risk: Projected Heatwave</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Expected +3.5°C variance in Sector 7G starting next Thursday. Existing crop varieties are at "High Risk" of protein degradation.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Chatbot FAB -->
+<button class="fixed right-6 bottom-24 w-16 h-16 rounded-full bg-tertiary shadow-2xl flex items-center justify-center text-white z-50 hover:scale-105 active:scale-95 transition-transform group">
+<span class="material-symbols-outlined text-3xl group-hover:animate-bounce">psychology_alt</span>
+<div class="absolute inset-0 rounded-full bg-tertiary animate-ping opacity-20"></div>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pb-4 pt-2 bg-surface shadow-md dark:bg-inverse-surface">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="font-label-sm text-label-sm">Risk</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology_alt</span>
+<span class="font-label-sm text-label-sm">Crops</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-variant transition-all active:scale-90 duration-200 relative" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+<span class="absolute top-1 right-3 w-2 h-2 bg-emergency-red rounded-full"></span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Smooth hover for cards
+        document.querySelectorAll('.bg-white').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

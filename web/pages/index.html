@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Emergency Protection Hub | Crop Safety Platform</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Leaflet.js Real-time Interactive OpenWeather Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>Farmer Aid Center</h1>
+                <p>Village Protection Active</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a class="sidebar-link active" href="index.html">
+                    <span class="material-symbols-outlined">security</span>
+                    <span>Village Emergency Hub</span>
+                </a>
+                <a class="sidebar-link" href="#" onclick="alert('Weather tracker is fully connected and auto-updates inside the dashboard.')">
+                    <span class="material-symbols-outlined">sensors</span>
+                    <span>Weather Tracker</span>
+                </a>
+                <a class="sidebar-link" href="#" onclick="alert('Voice alert records are available in the logs.')">
+                    <span class="material-symbols-outlined">emergency_home</span>
+                    <span>Alert Audio History</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <a class="sidebar-footer-link" href="#" onclick="alert('Profile saved to local farm context.')">
+                    <span class="material-symbols-outlined">person</span>
+                    My Farm Profile
+                </a>
+                <a class="sidebar-footer-link" href="#" onclick="alert('Need help? Call our toll-free farmer helpline at 1800-XXX-XXXX')">
+                    <span class="material-symbols-outlined">help</span>
+                    Help & Instructions
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-header">
+                <div>
+                    <h2>Farmer Emergency Protection Hub</h2>
+                    <p style="color: var(--text-muted); font-size: 14px; font-weight: 500;">Real-time crop heat and calamity protection advisory center.</p>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="gps-btn" onclick="detectGPSLocation()">
+                        <span class="material-symbols-outlined">my_location</span>
+                        <span>Use My Current GPS Location</span>
+                    </button>
+                    <img class="profile-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-v7GMFw-6FWoooP4PuBnVNb_6CutXlc6e9GXOQGQmfHpf8b5CqkPgX8gVO-_BmuUB0bxbUyRLqsuY-tQDXAbkijNxWmnGVPhB3OhdN0bkjHpJxxOGUu5hq-pGmW0lRZozdhEQBxy6MK1yeMnmsKq7rRo7jOjhv_cC5LXkSH6IcPI1aBMnnfOZZ-uTVCOP3p18IRFXm3GyFDR4vWqLn8fU78q8tsf98uDDUOw9muWPRFwATemovvNzNpow2mBEsaB3gzOGhHPhvw" alt="Farmer Profile">
+                </div>
+            </header>
+
+            <!-- Step 2: Emergency Alert Banner -->
+            <div class="calamity-banner normal-state" id="calamityStatusBanner">
+                <div class="calamity-details">
+                    <h3 id="calamityBannerHeader">
+                        <span class="material-symbols-outlined text-4xl">check_circle</span>
+                        <span>🟢 CROP CONDITIONS NORMAL</span>
+                    </h3>
+                    <p id="calamityBannerMessage">No active calamity or extreme weather threats detected in Ludhiana, Punjab.</p>
+                </div>
+                <button class="voice-advisory-btn" id="voicePlayBtn" onclick="playCurrentVoiceAdvisory()" disabled>
+                    <span class="material-symbols-outlined text-2xl">volume_up</span>
+                    <span>📢 PLAY LOCAL VOICE ADVISORY</span>
+                </button>
+            </div>
+
+            <!-- Dashboard Bento Grid Layout -->
+            <div class="dashboard-grid">
+                <!-- Left panel: config inputs -->
+                <div class="glass-panel">
+                    <div class="panel-title">
+                        <span class="material-symbols-outlined">tune</span>
+                        <span>Step 1: Village & Crop Configuration</span>
+                    </div>
+
+                    <!-- Village location selector -->
+                    <div class="form-group">
+                        <label class="form-label" for="locationSelect">Select My Village / District:</label>
+                        <select class="form-select" id="locationSelect" onchange="onLocationOrCropChange()">
+                            <option value="Ludhiana, Punjab">📍 Ludhiana, Punjab</option>
+                            <option value="Karnal, Haryana">📍 Karnal, Haryana</option>
+                            <option value="Ahmednagar, Maharashtra">📍 Ahmednagar, Maharashtra</option>
+                            <option value="Bathinda, Punjab">📍 Bathinda, Punjab</option>
+                            <option value="Surat, Gujarat">📍 Surat, Gujarat</option>
+                            <option value="Gorakhpur, Uttar Pradesh">📍 Gorakhpur, Uttar Pradesh</option>
+                            <option value="Mysuru, Karnataka">📍 Mysuru, Karnataka</option>
+                            <option value="Guntur, Andhra Pradesh">📍 Guntur, Andhra Pradesh</option>
+                        </select>
+                    </div>
+
+                    <!-- Manual Geocoding Search (Village/District/Pincode) -->
+                    <div class="form-group">
+                        <label class="form-label" for="geocodingInput">Or Enter Location (Village/District/Pincode):</label>
+                        <div class="input-group">
+                            <input type="text" class="form-input" id="geocodingInput" placeholder="Enter village, district, or pincode (e.g., 'Ludhiana, Punjab' or '141001')">
+                            <button type="button" class="btn-action-secondary" onclick="geocodeLocation()">
+                                <span class="material-symbols-outlined">search</span>
+                                Search
+                            </button>
+                        </div>
+                        <small id="geocodingHelper" class="form-text">Powered by OpenStreetMap Nominatim</small>
+                    </div>
+
+                    <!-- Interactive Real-Time OpenWeather Map -->
+                    <div class="form-group" style="margin-top: 16px;">
+                        <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>🗺️ Real-Time Interactive OpenWeather Map:</span>
+                            <span style="font-size: 12px; color: #0284c7; font-weight: 700;">Click map to select target village</span>
+                        </label>
+                        <div id="map" style="height: 220px; width: 100%; border-radius: 12px; border: 1px solid rgba(15,23,42,0.15); z-index: 1;"></div>
+                        <div id="mapWeatherBadge" style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 8px; background: #e0f2fe; padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+                            <span>📍 Target: <span id="mapLocName">Ludhiana, Punjab</span></span>
+                            <span>🌡️ Live Weather: <span id="mapLocTemp">30°C</span> | 💧 <span id="mapLocHumid">60%</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Crop selection tiles -->
+                    <div class="form-group">
+                        <label class="form-label">Select My Crop:</label>
+                        <div class="crop-tiles-grid" id="cropTiles">
+                            <div class="crop-tile active" data-crop="Wheat" onclick="selectCropTile('Wheat', this)">
+                                <span class="tile-icon">🌾</span>
+                                <span>Wheat</span>
+                            </div>
+                            <div class="crop-tile" data-crop="Rice" onclick="selectCropTile('Rice', this)">
+                                <span class="tile-icon">🌾</span>
+                                <span>Rice / Paddy</span>
+                            </div>
+                            <div class="crop-tile" data-crop="Corn" onclick="selectCropTile('Corn', this)">
+                                <span class="tile-icon">🌽</span>
+                                <span>Corn / Maize</span>
+                            </div>
+                            <div class="crop-tile" data-crop="Cotton" onclick="selectCropTile('Cotton', this)">
+                                <span class="tile-icon">🌱</span>
+                                <span>Cotton</span>
+                            </div>
+                            <div class="crop-tile" data-crop="Sugarcane" onclick="selectCropTile('Sugarcane', this)">
+                                <span class="tile-icon">🎋</span>
+                                <span>Sugarcane</span>
+                            </div>
+                            <div class="crop-tile" data-crop="Mustard" onclick="selectCropTile('Mustard', this)">
+                                <span class="tile-icon">🌼</span>
+                                <span>Mustard</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom / Other Crop Input -->
+                    <div class="form-group">
+                        <label class="form-label" for="customCropInput">Other Crop Name (Optional):</label>
+                        <input type="text" class="form-input" id="customCropInput" placeholder="Enter other crop name (e.g. Tomato, Potato, Chickpea)..." oninput="onCustomCropInput()">
+                    </div>
+
+                    <div class="panel-title" style="margin-top: 32px;">
+                        <span class="material-symbols-outlined">bolt</span>
+                        <span>Step 2: Emergency Threat & Calamity Simulator</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Trigger or Simulate Village Climate Stress:</label>
+                        <div class="threat-grid">
+                            <button class="threat-btn active" data-stress="normal" onclick="selectStressType('normal', this)">
+                                <span class="material-symbols-outlined" style="color: #22c55e;">check_circle</span>
+                                <span>🟢 Normal</span>
+                            </button>
+                            <button class="threat-btn" data-stress="heatwave" onclick="selectStressType('heatwave', this)">
+                                <span class="material-symbols-outlined" style="color: #ef4444;">thermostat</span>
+                                <span>🔥 Heatwave</span>
+                            </button>
+                            <button class="threat-btn" data-stress="drought" onclick="selectStressType('drought', this)">
+                                <span class="material-symbols-outlined" style="color: #b45309;">water_off</span>
+                                <span>🌾 Drought</span>
+                            </button>
+                            <button class="threat-btn" data-stress="salinity" onclick="selectStressType('salinity', this)">
+                                <span class="material-symbols-outlined" style="color: #7c3aed;">science</span>
+                                <span>💧 Salinity Spike</span>
+                            </button>
+                            <button class="threat-btn" data-stress="frost" onclick="selectStressType('frost', this)">
+                                <span class="material-symbols-outlined" style="color: #3b82f6;">ac_unit</span>
+                                <span>❄️ Frost Alert</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Large action button -->
+                    <button class="btn-action-primary" id="activateGuidanceBtn" onclick="activateCropProtectionGuidance()">
+                        <span class="material-symbols-outlined text-2xl">bolt</span>
+                        <span>⚡ ACTIVATE CROP PROTECTION GUIDANCE</span>
+                    </button>
+                </div>
+
+                <!-- Right panel: live advice display -->
+                <div class="glass-panel">
+                    <div class="panel-title">
+                        <span class="material-symbols-outlined">psychology</span>
+                        <span>Step 3: Real-Time Crop Protection stream</span>
+                    </div>
+
+                    <div class="stream-display-box" id="streamDisplayBox">
+                        <div style="text-align: center; color: var(--text-muted); margin-top: 60px;" id="streamPlaceholder">
+                            <span class="material-symbols-outlined" style="font-size: 48px; opacity: 0.5;">hourglass_empty</span>
+                            <p style="margin-top: 12px; font-weight: 600;">No protection feed active.</p>
+                            <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;">Click the green "ACTIVATE" button to start streaming real-time crop safety advice.</p>
+                        </div>
+
+                        <!-- Dynamic elements populated by JS -->
+                        <div id="streamContent" style="display: none;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="font-size: 18px; font-weight: 800; color: var(--quantum-indigo);" id="resultCropHeader">PROTECTIVE BLUEPRINT</h3>
+                                <span class="status-badge" style="background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 800; font-size: 12px;" id="streamStatusBadge">STREAMING...</span>
+                            </div>
+
+                            <!-- Protein synthesis blueprint card -->
+                            <div class="stream-card">
+                                <h4 style="font-size: 16px; font-weight: 800; color: var(--quantum-indigo);" id="proteinNameLabel">Target Protein: Loading...</h4>
+                                <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" id="proteinDeliveryLabel">Delivery Method: Loading...</p>
+                                
+                                <div class="protein-details-grid">
+                                    <div class="protein-detail-item">
+                                        <div class="protein-detail-label">VQE Ground Energy</div>
+                                        <div class="protein-detail-val" id="proteinEnergyLabel">-4.82 kcal/mol</div>
+                                    </div>
+                                    <div class="protein-detail-item">
+                                        <div class="protein-detail-label">Stability Index</div>
+                                        <div class="protein-detail-val" id="proteinStabilityLabel">98.5% Stable</div>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: 14px;">
+                                    <div class="protein-detail-label">Amino Acid Sequence Snippet</div>
+                                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #f1f5f9; padding: 10px; border-radius: 8px; color: #334155; margin-top: 4px; overflow-x: auto; white-space: nowrap;" id="proteinSequenceLabel">
+                                        MAKAAAIGIDLGTTYSCVGVFQHGKVEIIANDQG...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action plan list -->
+                            <div style="margin-top: 20px;">
+                                <h4 style="font-size: 15px; font-weight: 800; color: var(--quantum-indigo);">🛠️ Step-by-Step Action Plan:</h4>
+                                <div class="action-steps-list" id="actionStepsList">
+                                    <!-- Dynamic step cards -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/voice.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

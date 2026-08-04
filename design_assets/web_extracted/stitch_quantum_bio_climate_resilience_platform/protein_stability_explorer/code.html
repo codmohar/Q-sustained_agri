@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quantum Bio-Climate Resilience Platform | Research Lake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#02003c",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#767aff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#c4c1fb",
+                        "on-surface": "#191c1e",
+                        "emergency-red": "#EF4444",
+                        "on-background": "#191c1e",
+                        "data-blue": "#0EA5E9",
+                        "resilience-green": "#22C55E",
+                        "on-surface-variant": "#47464f",
+                        "quantum-indigo": "#1E1B4B",
+                        "on-primary-fixed": "#181445",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#6bff8f",
+                        "surface": "#f7f9fb",
+                        "primary-container": "#1e1b4b",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-fixed": "#e1e0ff",
+                        "surface-container": "#eceef0",
+                        "outline": "#787680",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "warning-amber": "#F59E0B",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#6bff8f",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-primary-container": "#8683ba",
+                        "primary-fixed-dim": "#c4c1fb",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c8c5d0",
+                        "secondary": "#006e2f",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#444173",
+                        "surface-tint": "#5b598c",
+                        "on-secondary-fixed": "#002109",
+                        "on-secondary-container": "#007432",
+                        "on-secondary-fixed-variant": "#005321",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed": "#e3dfff",
+                        "inverse-surface": "#2d3133",
+                        "primary": "#070235",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "tertiary-container": "#09007e",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed-dim": "#4ae176"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "max-width": "1440px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "data-display": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "data-label": ["JetBrains Mono"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "data-display": ["20px", {"lineHeight": "1.0", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "data-label": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "label-sm": ["13px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .protein-canvas-blur {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1E1B4B;
+        }
+        @keyframes pulse-aura {
+            0% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.1); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.2; }
+        }
+        .aura-effect {
+            animation: pulse-aura 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface custom-scrollbar overflow-x-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="h-screen w-64 flex flex-col fixed left-0 top-0 bg-quantum-indigo z-50 shadow-md shadow-quantum-indigo/20 py-gutter px-4">
+<div class="mb-8">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">QBCRP Admin</span>
+<p class="text-on-primary/60 font-data-label text-[10px] uppercase tracking-widest mt-1">Quantum Level 7</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-md text-body-md">Command Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="font-body-md text-body-md">Protein Explorer</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-body-md text-body-md">Sensor Network</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary-fixed font-bold border-l-4 border-secondary-fixed bg-white/10 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-body-md text-body-md">Research Lake</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/70 hover:text-on-primary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">System Settings</span>
+</a>
+<button class="mt-6 mx-2 bg-secondary text-on-secondary py-3 px-4 rounded font-bold text-sm flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                New Simulation
+            </button>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-on-primary/70 hover:text-on-primary font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-primary/70 hover:text-on-primary font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">description</span>
+                Documentation
+            </a>
+</div>
+</nav>
+<!-- TopAppBar (Shared Component) -->
+<header class="h-16 w-full fixed top-0 z-40 pl-64 flex justify-between items-center px-margin-desktop bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-black text-quantum-indigo">Quantum Bio-Climate Resilience Platform</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-data-label text-data-label uppercase tracking-wider text-on-surface-variant hover:text-primary" href="#">Global View</a>
+<a class="font-data-label text-data-label uppercase tracking-wider text-on-surface-variant hover:text-primary" href="#">Local Nodes</a>
+<a class="font-data-label text-data-label uppercase tracking-wider text-primary border-b-2 border-primary pb-1" href="#">Alert Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-high border-none rounded-full px-4 py-1 text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search parameters..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1 text-on-surface-variant text-sm">search</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-1 rounded transition-all">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-1 rounded transition-all">shield_with_heart</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-1 rounded transition-all">hub</span>
+</div>
+<button class="bg-emergency-red text-white px-4 py-1.5 rounded font-data-label text-[11px] uppercase font-bold tracking-widest active:opacity-80 transition-opacity">
+                Emergency Shutdown
+            </button>
+<div class="w-8 h-8 rounded-full bg-quantum-indigo flex items-center justify-center text-white text-xs font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A profile portrait of a senior agronomist with greying hair, wearing a high-tech lab coat and AR goggles, positioned against a clean, laboratory background with soft blue lighting. Professional and high-contrast digital photography style for a modern agri-tech research platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLzlbEMJMTBNXDq3z5gNSNQEWr0F4j5MDnuMOo_mOEUi7DJHvfkmQYi2Ln4cBvnp7lWb4WN__759OeoFJ06QXKVExiTnlwFaPy-7eCxLzpJgtSaF6Mgf_6u240nSHhB0Paqp6dzF4dBIM9KLogDiImI5phueTngvXYV1NNRPoYWKttMFu8A9cIX2wCTKpDmcKmGrktp36VKMUFtZpxPNqpEvzOVFtnY1ev3tVMrG3Y0-Ifk1xos8-i1ifSKZsUcW94yOQmWULZn5U"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen">
+<div class="p-margin-desktop space-y-gutter">
+<!-- Primary Visualization Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Protein Visualization (Bento Main) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-indigo-100 rounded-xl overflow-hidden relative group h-[500px]">
+<div class="absolute inset-0 z-0">
+
+</div>
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-white via-transparent to-transparent opacity-40"></div>
+<!-- Overlay Controls -->
+<div class="absolute top-4 left-4 z-20 flex flex-col gap-2">
+<div class="bg-white/80 backdrop-blur px-3 py-2 rounded border border-indigo-50 shadow-sm">
+<span class="font-data-label text-[10px] text-quantum-indigo block mb-1">PROTEIN CHAIN ID</span>
+<span class="font-data-display text-lg">P-742-ALPHA-S1</span>
+</div>
+<div class="bg-white/80 backdrop-blur px-3 py-2 rounded border border-indigo-50 shadow-sm">
+<span class="font-data-label text-[10px] text-quantum-indigo block mb-1">STABILITY COEFFICIENT</span>
+<span class="font-data-display text-lg text-resilience-green">0.984</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 z-20 flex justify-between items-end">
+<div class="flex gap-2">
+<button class="bg-quantum-indigo text-white p-2 rounded hover:bg-tertiary transition-all">
+<span class="material-symbols-outlined">3d_rotation</span>
+</button>
+<button class="bg-white border border-indigo-100 p-2 rounded text-quantum-indigo hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="bg-white border border-indigo-100 p-2 rounded text-quantum-indigo hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">capture</span>
+</button>
+</div>
+<div class="text-right">
+<p class="font-data-label text-[10px] text-quantum-indigo/60 uppercase">Real-time Simulation Active</p>
+<div class="flex gap-1 mt-1 justify-end">
+<div class="w-1.5 h-1.5 rounded-full bg-resilience-green aura-effect"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-resilience-green opacity-40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-resilience-green opacity-20"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Climate Stress Simulator -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-indigo-100 rounded-xl p-6 flex flex-col">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-warning-amber">thermostat</span>
+<h2 class="font-headline-md text-headline-md text-quantum-indigo">Climate Stress Simulator</h2>
+</div>
+<div class="space-y-8 flex-grow">
+<!-- Global Warming Parameter -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="font-data-label text-quantum-indigo uppercase tracking-wider">Delta Temperature (°C)</label>
+<span class="font-data-display text-on-surface-variant">+2.4°</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-quantum-indigo" max="10" min="0" step="0.1" type="range" value="2.4"/>
+<div class="flex justify-between text-[10px] font-data-label text-on-surface-variant/60">
+<span>CURRENT</span>
+<span>CRITICAL THRESHOLD (4.0)</span>
+</div>
+</div>
+<!-- Humidity Variable -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="font-data-label text-quantum-indigo uppercase tracking-wider">Ambient Humidity (%)</label>
+<span class="font-data-display text-on-surface-variant">42%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-data-blue" max="100" min="0" step="1" type="range" value="42"/>
+</div>
+<!-- UV Radiation Exposure -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="font-data-label text-quantum-indigo uppercase tracking-wider">UV Exposure Index</label>
+<span class="font-data-display text-on-surface-variant">7.2</span>
+</div>
+<div class="h-4 w-full bg-gradient-to-r from-resilience-green via-warning-amber to-emergency-red rounded-full overflow-hidden relative">
+<div class="absolute top-0 bottom-0 w-1 bg-white shadow-md border border-quantum-indigo" style="left: 72%"></div>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full bg-quantum-indigo text-on-primary py-4 rounded font-bold uppercase tracking-widest text-xs hover:shadow-lg hover:shadow-indigo-200 transition-all active:scale-[0.98]">
+                        Apply Simulation Parameters
+                    </button>
+</div>
+</div>
+<!-- Secondary Analytics Row -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Degradation Curves -->
+<div class="col-span-12 md:col-span-6 bg-white border border-indigo-100 rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-data-blue">show_chart</span>
+<h3 class="font-data-label text-sm text-quantum-indigo uppercase font-bold">Protein Degradation Matrix</h3>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-[10px] font-data-label text-resilience-green">
+<span class="w-2 h-2 rounded-full bg-current"></span> CONTROL
+                            </span>
+<span class="flex items-center gap-1 text-[10px] font-data-label text-emergency-red">
+<span class="w-2 h-2 rounded-full bg-current"></span> SIMULATED
+                            </span>
+</div>
+</div>
+<div class="h-64 w-full relative">
+<!-- Representational Chart Area -->
+
+</div>
+</div>
+<!-- Stability Matrix -->
+<div class="col-span-12 md:col-span-6 bg-white border border-indigo-100 rounded-xl p-6">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary">grid_view</span>
+<h3 class="font-data-label text-sm text-quantum-indigo uppercase font-bold">Resilience Stability Heatmap</h3>
+</div>
+<div class="grid grid-cols-8 gap-1 h-64">
+<!-- Heatmap Blocks -->
+<script>
+                            const heatmap = document.querySelector('.grid-cols-8');
+                            for(let i=0; i<64; i++) {
+                                const opacity = Math.random() * 0.8 + 0.2;
+                                const div = document.createElement('div');
+                                div.className = `rounded-sm bg-resilience-green transition-all hover:scale-110 cursor-pointer border border-white/20`;
+                                div.style.opacity = opacity;
+                                heatmap?.appendChild(div);
+                            }
+                        </script>
+</div>
+</div>
+</div>
+<!-- Candidate Ranking Table -->
+<div class="bg-white border border-indigo-100 rounded-xl overflow-hidden">
+<div class="p-6 border-b border-indigo-50 flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-headline-md text-quantum-indigo">Candidate Ranking</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1">Bio-engineered seed variants ranked by stability under current simulation variables.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant rounded text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-4 py-2 bg-quantum-indigo text-on-primary rounded text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Export Dataset
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 font-data-label text-[10px] text-quantum-indigo uppercase tracking-widest border-b border-indigo-50">Variant ID</th>
+<th class="px-6 py-4 font-data-label text-[10px] text-quantum-indigo uppercase tracking-widest border-b border-indigo-50">Genetic Mod</th>
+<th class="px-6 py-4 font-data-label text-[10px] text-quantum-indigo uppercase tracking-widest border-b border-indigo-50 text-center">Stability</th>
+<th class="px-6 py-4 font-data-label text-[10px] text-quantum-indigo uppercase tracking-widest border-b border-indigo-50 text-center">Heat Tolerance</th>
+<th class="px-6 py-4 font-data-label text-[10px] text-quantum-indigo uppercase tracking-widest border-b border-indigo-50 text-right">Yield Projection</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-indigo-50">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-data-display text-sm text-quantum-indigo">SEED-RY-402</td>
+<td class="px-6 py-4 font-body-md text-sm text-on-surface-variant">CRY-1 Protein Splice [Resilience+]</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">94.2%</span>
+</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-resilience-green h-full" style="width: 88%"></div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-display text-sm text-right text-quantum-indigo">12.4 T/Ha</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-data-display text-sm text-quantum-indigo">SEED-MX-982</td>
+<td class="px-6 py-4 font-body-md text-sm text-on-surface-variant">Enhanced Osmo-Regulation Alpha</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">89.8%</span>
+</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-resilience-green h-full" style="width: 72%"></div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-display text-sm text-right text-quantum-indigo">11.1 T/Ha</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-data-display text-sm text-quantum-indigo">SEED-BT-112</td>
+<td class="px-6 py-4 font-body-md text-sm text-on-surface-variant">Beta-Glucan Polymer Shield</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">76.5%</span>
+</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-warning-amber h-full" style="width: 54%"></div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-display text-sm text-right text-quantum-indigo">9.8 T/Ha</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors border-l-4 border-emergency-red bg-red-50/30">
+<td class="px-6 py-4 font-data-display text-sm text-emergency-red">CONTROL-W-01</td>
+<td class="px-6 py-4 font-body-md text-sm text-on-surface-variant">Native Wild-type (Non-modified)</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">22.4%</span>
+</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-emergency-red h-full" style="width: 12%"></div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-display text-sm text-right text-emergency-red">2.1 T/Ha</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Chatbot Floating Component -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-tertiary-indigo bg-indigo-900 rounded-full shadow-2xl flex items-center justify-center text-white aura-effect hover:scale-110 transition-transform" id="ai-toggle">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+<!-- Mini Chat Bubble -->
+<div class="absolute bottom-16 right-0 w-80 bg-white border border-indigo-100 shadow-2xl rounded-xl p-4 hidden" id="ai-panel">
+<div class="flex items-center gap-3 mb-3 border-b border-indigo-50 pb-2">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-sm">psychology</span>
+</div>
+<div>
+<h4 class="font-data-label text-[10px] text-quantum-indigo uppercase font-bold">Quantum Analyst AI</h4>
+<p class="text-[10px] text-resilience-green flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-current"></span> Processing Dataset Lake
+                    </p>
+</div>
+</div>
+<p class="text-sm font-body-md text-on-surface-variant mb-4">
+                "Based on the 2.4°C warming simulation, SEED-RY-402 shows superior protein stability. Recommendation: Focus replication efforts on this variant."
+            </p>
+<div class="flex gap-2">
+<input class="flex-grow text-xs border-indigo-50 rounded bg-surface-container-low" placeholder="Ask AI..." type="text"/>
+<button class="bg-quantum-indigo text-white p-2 rounded">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        const aiToggle = document.getElementById('ai-toggle');
+        const aiPanel = document.getElementById('ai-panel');
+        aiToggle.addEventListener('click', () => {
+            aiPanel.classList.toggle('hidden');
+        });
+    </script>
+</body></html>

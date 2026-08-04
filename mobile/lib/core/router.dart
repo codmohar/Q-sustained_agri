@@ -13,7 +13,6 @@ import '../screens/dashboard/dashboard_screen.dart';
 import '../screens/climate/climate_screen.dart';
 import '../screens/alerts/alerts_screen.dart';
 import '../screens/alerts/alert_detail_screen.dart';
-import '../screens/maps/risk_map_screen.dart';
 import '../screens/protein/protein_screen.dart';
 import '../screens/protein/protein_detail_screen.dart';
 import '../screens/recommendations/recommendations_screen.dart';
@@ -41,7 +40,6 @@ final GoRouter appRouter = GoRouter(
         GoRoute(path: '/climate',           builder: (ctx, state) => const ClimateScreen()),
         GoRoute(path: '/alerts',            builder: (ctx, state) => const AlertsScreen()),
         GoRoute(path: '/alerts/:id',        builder: (ctx, state) => AlertDetailScreen(id: state.pathParameters['id']!)),
-        GoRoute(path: '/risk-map',          builder: (ctx, state) => const RiskMapScreen()),
         GoRoute(path: '/protein',           builder: (ctx, state) => const ProteinScreen()),
         GoRoute(path: '/protein/:id',       builder: (ctx, state) => ProteinDetailScreen(id: state.pathParameters['id']!)),
         GoRoute(path: '/recommendations',   builder: (ctx, state) => const RecommendationsScreen()),
@@ -80,7 +78,6 @@ class _MainShellState extends State<MainShell> {
     _NavItem(icon: Icons.dashboard_outlined,    activeIcon: Icons.dashboard,        label: 'Dashboard', path: '/dashboard'),
     _NavItem(icon: Icons.thermostat_outlined,   activeIcon: Icons.thermostat,       label: 'Climate',   path: '/climate'),
     _NavItem(icon: Icons.notifications_outlined, activeIcon: Icons.notifications,   label: 'Alerts',    path: '/alerts'),
-    _NavItem(icon: Icons.map_outlined,           activeIcon: Icons.map,             label: 'Risk Map',  path: '/risk-map'),
     _NavItem(icon: Icons.person_outline,         activeIcon: Icons.person,          label: 'Profile',   path: '/profile'),
   ];
 

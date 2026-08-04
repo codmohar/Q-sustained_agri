@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QBCRP | Agri-Tech Future</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "warning-amber": "#F59E0B",
+                    "surface-variant": "#e0e3e5",
+                    "quantum-indigo": "#1E1B4B",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-dim": "#d8dadc",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#e3dfff",
+                    "on-primary": "#ffffff",
+                    "primary": "#070235",
+                    "outline-variant": "#c8c5d0",
+                    "secondary-fixed-dim": "#4ae176",
+                    "emergency-red": "#EF4444",
+                    "on-secondary-fixed": "#002109",
+                    "on-background": "#191c1e",
+                    "secondary-container": "#6bff8f",
+                    "on-secondary-fixed-variant": "#005321",
+                    "tertiary": "#02003c",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#07006c",
+                    "tertiary-container": "#09007e",
+                    "surface-container": "#eceef0",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#47464f",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed": "#181445",
+                    "data-blue": "#0EA5E9",
+                    "resilience-green": "#22C55E",
+                    "secondary-fixed": "#6bff8f",
+                    "surface-container-low": "#f2f4f6",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1e1b4b",
+                    "primary-fixed-dim": "#c4c1fb",
+                    "on-primary-fixed-variant": "#444173",
+                    "secondary": "#006e2f",
+                    "on-primary-container": "#8683ba",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#c4c1fb",
+                    "outline": "#787680",
+                    "on-surface": "#191c1e",
+                    "surface-tint": "#5b598c",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#767aff",
+                    "on-secondary-container": "#007432"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "max-width": "1440px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "data-display": ["JetBrains Mono"],
+                    "data-label": ["JetBrains Mono"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["13px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                    "data-display": ["20px", {"lineHeight": "1.0", "letterSpacing": "-0.05em", "fontWeight": "600"}],
+                    "data-label": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .risk-arc {
+            stroke-dasharray: 251.32;
+            stroke-dashoffset: 221.16; /* 12/100 of circle circumference */
+            transition: stroke-dashoffset 1s ease-out;
+        }
+        @keyframes pulse-aura {
+            0% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.1); opacity: 0.1; }
+            100% { transform: scale(1); opacity: 0.2; }
+        }
+        .aura-effect {
+            animation: pulse-aura 3s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile py-base">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution close-up portrait of a modern agronomist wearing a sleek technical vest, standing in a blurred lush green field. The lighting is bright and airy, reflecting a clean light-mode aesthetic. The composition is focused and sharp, conveying expertise and high-tech agricultural management within a corporate minimalist framework." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxed95TSQ0loTKdc63wZ4J52KqdygYA640Hr-y_VXNCJgU_Tzlv3rQZxQE80dfBbZbJOtQUtb_BxhUU-qKaLLtmGXiRdCmbTvP3N9OZXqZzGnH4iUzMBM3-UY0tv20X1-ciQMILgdcnHt6gp5SE5RUXPC_y7AgBoMOXclC_UdIlibqWb00tIF-n_3qYrZn-BhYp1mOZMzNZBETLZxnePn9GghH2EC804bAOvDlS4mvk6B6eOFwZJxvyzXxt_JLmBDAHo9KcFDwQBg"/>
+</div>
+<div>
+<p class="font-data-label text-data-label text-on-surface-variant leading-none mb-1">CURRENT SITE</p>
+<div class="flex items-center gap-1 cursor-pointer active:scale-95 transition-transform duration-100">
+<span class="font-headline-md text-headline-md-mobile font-bold text-quantum-indigo">Green Valley Farm</span>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary">sync</span>
+</button>
+</header>
+<main class="px-margin-mobile pt-6 pb-32 space-y-6 max-w-lg mx-auto">
+<!-- Risk Meter Section -->
+<section class="relative bg-surface-container-lowest rounded-xl p-6 border border-indigo-100 shadow-sm flex flex-col items-center justify-center overflow-hidden">
+<!-- Background Decorative Grid -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#1E1B4B 1px, transparent 1px); background-size: 20px 20px;"></div>
+<h2 class="font-data-label text-data-label text-on-surface-variant uppercase tracking-widest mb-6">Quantum Risk Assessment</h2>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Aura Background -->
+<div class="absolute w-full h-full bg-resilience-green rounded-full opacity-10 aura-effect"></div>
+<!-- Circular Gauge -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-resilience-green risk-arc" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-data-display text-4xl text-quantum-indigo">12</span>
+<span class="font-data-label text-data-label text-on-surface-variant">/ 100</span>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="font-headline-md text-headline-md text-resilience-green flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+                    Low Risk
+                </p>
+<p class="font-body-md text-on-surface-variant mt-1">Conditions optimal for sustained growth</p>
+</div>
+</section>
+<!-- IoT Sensor Grid -->
+<section class="grid grid-cols-3 gap-3">
+<!-- Soil Moisture -->
+<div class="bg-surface-container-lowest border border-indigo-100 rounded-lg p-4 flex flex-col items-center justify-between h-32">
+<span class="material-symbols-outlined text-data-blue text-xl">water_drop</span>
+<span class="font-data-display text-data-display text-quantum-indigo">42%</span>
+<span class="font-data-label text-[10px] text-on-surface-variant uppercase tracking-tighter">Soil Moisture</span>
+</div>
+<!-- Temperature -->
+<div class="bg-surface-container-lowest border border-indigo-100 rounded-lg p-4 flex flex-col items-center justify-between h-32">
+<span class="material-symbols-outlined text-warning-amber text-xl">thermostat</span>
+<span class="font-data-display text-data-display text-quantum-indigo">28°C</span>
+<span class="font-data-label text-[10px] text-on-surface-variant uppercase tracking-tighter">Temperature</span>
+</div>
+<!-- Humidity -->
+<div class="bg-surface-container-lowest border border-indigo-100 rounded-lg p-4 flex flex-col items-center justify-between h-32">
+<span class="material-symbols-outlined text-tertiary-container text-xl">cloud</span>
+<span class="font-data-display text-data-display text-quantum-indigo">65%</span>
+<span class="font-data-label text-[10px] text-on-surface-variant uppercase tracking-tighter">Humidity</span>
+</div>
+</section>
+<!-- AI Forecast Card -->
+<section class="bg-quantum-indigo text-on-primary-fixed rounded-xl overflow-hidden shadow-lg group">
+<div class="p-6 relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary-fixed-dim animate-pulse">psychology</span>
+</div>
+<h3 class="font-data-label text-data-label text-primary-fixed-dim uppercase tracking-widest mb-4">Next 24h Forecast</h3>
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-4xl text-warning-amber" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+<div>
+<p class="font-headline-md text-white">Clear Skies</p>
+<p class="font-body-md text-primary-fixed">Optimal Planting Window</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-quantum-indigo bg-resilience-green flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white">check</span>
+</div>
+<div class="w-6 h-6 rounded-full border border-quantum-indigo bg-data-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white">opacity</span>
+</div>
+</div>
+<p class="font-data-label text-primary-fixed-dim text-[11px]">AI Confidence: 98.4%</p>
+</div>
+</div>
+</section>
+<!-- Dynamic Map Preview -->
+<section class="h-48 rounded-xl overflow-hidden border border-outline-variant relative">
+<div class="absolute inset-0 bg-surface-container-high" data-alt="A sophisticated satellite topography map of a sprawling green agricultural valley, showing precise irrigation patterns and geometric crop circles. The style is technical and scientific, featuring overlaid digital grid lines and semi-transparent indigo data markers. The lighting simulates high-noon clarity, consistent with a clean light-mode UI." data-location="Green Valley, California" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPfRUXZJYfAYGJTsSDzFH_rQc8M4PZq3bZY8zUq2cHtvK4men-McXroWgfS1kjc0noZuYRzy4qSy17yqMztjbGDQlANrAcN2TtG361jIea_uKgBAPShO9PCc3kHl8c07NK-P7bCAvYRR8fdkezl8ttoeVekD_11KUodVtIwnzXFHgcnW_t2LS0gSKctd0SMW9M0QAif3XWFgUkfQ2DwA93-Dw8vcllK2YmR584EvbaHKURc6YARzkEFKpb7Lz7KW7x9CP5eoTYftE')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-quantum-indigo/40 to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 bg-resilience-green rounded-full"></span>
+<span class="font-data-label text-quantum-indigo">LIVE SENSOR FEED</span>
+</div>
+</section>
+</main>
+<!-- AI Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-quantum-indigo text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform duration-200 z-50">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile pb-4 pt-2 bg-surface dark:bg-inverse-surface shadow-md">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-200 hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">Dashboard</span>
+</a>
+<!-- Risk -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 active:scale-90 transition-transform duration-200 hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="font-label-sm text-label-sm mt-0.5">Risk</span>
+</a>
+<!-- Crops -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 active:scale-90 transition-transform duration-200 hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined">psychology_alt</span>
+<span class="font-label-sm text-label-sm mt-0.5">Crops</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 active:scale-90 transition-transform duration-200 hover:bg-surface-variant dark:hover:bg-on-primary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Alerts</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for Risk Meter
+        window.addEventListener('DOMContentLoaded', () => {
+            const riskCircle = document.querySelector('.risk-arc');
+            // Animate only once when loaded
+            setTimeout(() => {
+                riskCircle.style.strokeDashoffset = "221.16"; 
+            }, 300);
+        });
+
+        // Simple haptic feedback simulation on active items
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('click', () => {
+                if (window.navigator.vibrate) {
+                    window.navigator.vibrate(5);
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "pageTitle": "Agricultural Operations Center",
+    "pageSubtitle": "A live field view for growers, researchers, and administrators.",
+    "headerWidgets": [
+      {
+        "label": "Feed",
+        "value": "Sample API"
+      },
+      {
+        "label": "Last sync",
+        "value": "08:41 IST"
+      },
+      {
+        "label": "Coverage",
+        "value": "36 districts"
+      }
+    ],
+    "mapBadge": "Live Climate Monitoring",
+    "mapStatus": "Updated moments ago",
+    "selectedRegionLabel": "Selected Region",
+    "climateSummaryTitle": "Today's Climate Summary",
+    "deviceSummaryTitle": "Connected Farm Devices",
+    "systemHealthTitle": "System Health",
+    "activeAlertsTitle": "Active Climate Alerts",
+    "recommendationsTitle": "Latest AI Recommendations",
+    "notificationsTitle": "Recent Notifications",
+    "aiPanelTitle": "Farm Advisory AI",
+    "aiMessageSender": "System AI",
+    "aiMessageText": "I am tracking changing field conditions and surfacing the next best action for each district.",
+    "aiPromptPlaceholder": "Ask for a farm recommendation..."
+  },
+  "summary": {
+    "connectedFarms": 184,
+    "regionsMonitored": 36,
+    "activeAlerts": 7,
+    "overallClimateRisk": "High"
+  },
+  "riskLevels": [
+    {
+      "label": "Low",
+      "value": "Stable",
+      "kind": "low"
+    },
+    {
+      "label": "Moderate",
+      "value": "Watch",
+      "kind": "moderate"
+    },
+    {
+      "label": "High",
+      "value": "Elevated",
+      "kind": "high",
+      "active": true
+    },
+    {
+      "label": "Critical",
+      "value": "Urgent",
+      "kind": "critical"
+    }
+  ],
+  "map": {
+    "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuCCF1btwiGaqX6wGxglfX-fIWYyhh7nbFojJHy7wSGwQ6uEuJdjJWPFWzQrWh1NDBcPi-DQ2gcPG587zxCqH4dx6ZILWg3ZUJsMRvt8942NtP70-eD6gBMMaUH82utbwhlVP2OEBItDLayD_I0mFCiNLbPUaZflXoVJlLt2pxbok5gSzPFMMVhJPc7q-ENxXgCN25ArmPlTnWb2J1YukFkK0eam_f6OEY8XQFUBghL3yGpYB_Vv9AzCehZT0JGGMSvZ-C6D16r02VM",
+    "locations": [
+      {
+        "id": "nalgonda",
+        "label": "Nalgonda",
+        "district": "Nalgonda",
+        "x": 31,
+        "y": 45,
+        "temperature": "37.1 C",
+        "humidity": "41%",
+        "soilMoisture": "29%",
+        "currentRisk": "High",
+        "predictedRisk": "Critical",
+        "recommendedCrop": "Sorghum",
+        "recommendedProtein": "Chickpea",
+        "suggestedAction": "Irrigate in the evening and delay fertilizer application.",
+        "description": "High heat and drying topsoil in rain-fed plots.",
+        "coords": "17.0544 N, 79.2670 E"
+      },
+      {
+        "id": "kurnool",
+        "label": "Kurnool",
+        "district": "Kurnool",
+        "x": 49,
+        "y": 39,
+        "temperature": "35.8 C",
+        "humidity": "46%",
+        "soilMoisture": "34%",
+        "currentRisk": "Moderate",
+        "predictedRisk": "High",
+        "recommendedCrop": "Groundnut",
+        "recommendedProtein": "Pigeon pea",
+        "suggestedAction": "Inspect irrigation channels and prepare short-cycle seed stock.",
+        "description": "Mixed moisture pockets with rising afternoon heat.",
+        "coords": "15.8281 N, 78.0373 E"
+      },
+      {
+        "id": "madurai",
+        "label": "Madurai",
+        "district": "Madurai",
+        "x": 58,
+        "y": 62,
+        "temperature": "33.4 C",
+        "humidity": "58%",
+        "soilMoisture": "47%",
+        "currentRisk": "Low",
+        "predictedRisk": "Moderate",
+        "recommendedCrop": "Millet",
+        "recommendedProtein": "Lentil",
+        "suggestedAction": "Continue normal watering and monitor nursery beds.",
+        "description": "Favorable moisture with mild heat stress risk.",
+        "coords": "9.9252 N, 78.1198 E"
+      },
+      {
+        "id": "indore",
+        "label": "Indore",
+        "district": "Indore",
+        "x": 44,
+        "y": 28,
+        "temperature": "29.6 C",
+        "humidity": "63%",
+        "soilMoisture": "51%",
+        "currentRisk": "Low",
+        "predictedRisk": "Low",
+        "recommendedCrop": "Soybean",
+        "recommendedProtein": "Black gram",
+        "suggestedAction": "Keep field drainage clear and continue routine scouting.",
+        "description": "Stable moisture and good soil recovery after rain.",
+        "coords": "22.7196 N, 75.8577 E"
+      }
+    ]
+  },
+  "selectedRegionId": "nalgonda",
+  "selectedRegion": {
+    "id": "nalgonda",
+    "label": "Nalgonda",
+    "district": "Nalgonda",
+    "x": 31,
+    "y": 45,
+    "temperature": "37.1 C",
+    "humidity": "41%",
+    "soilMoisture": "29%",
+    "currentRisk": "High",
+    "predictedRisk": "Critical",
+    "recommendedCrop": "Sorghum",
+    "recommendedProtein": "Chickpea",
+    "suggestedAction": "Irrigate in the evening and delay fertilizer application.",
+    "description": "High heat and drying topsoil in rain-fed plots.",
+    "coords": "17.0544 N, 79.2670 E"
+  },
+  "climateSummary": [
+    {
+      "label": "Average Temperature",
+      "value": "31.4 C"
+    },
+    {
+      "label": "Humidity",
+      "value": "67%"
+    },
+    {
+      "label": "Soil Moisture",
+      "value": "43%"
+    },
+    {
+      "label": "Sunlight",
+      "value": "Strong"
+    },
+    {
+      "label": "Rain Forecast",
+      "value": "46% chance in 18 h"
+    }
+  ],
+  "devices": [
+    {
+      "label": "Online Devices",
+      "value": "1,824"
+    },
+    {
+      "label": "Offline Devices",
+      "value": "42"
+    },
+    {
+      "label": "Last Updated",
+      "value": "08:41 IST"
+    }
+  ],
+  "systemHealth": [
+    {
+      "label": "Backend Status",
+      "value": "Operational"
+    },
+    {
+      "label": "Database Status",
+      "value": "Synced"
+    },
+    {
+      "label": "Last Sync",
+      "value": "08:41 IST"
+    }
+  ],
+  "activeAlerts": [
+    {
+      "alertType": "Heat Stress Advisory",
+      "district": "Kurnool",
+      "severity": "High",
+      "expectedTime": "Today, 2:00 PM",
+      "recommendedAction": "Increase irrigation on sandy fields and protect seedlings."
+    },
+    {
+      "alertType": "Rainfall Watch",
+      "district": "Madurai",
+      "severity": "Moderate",
+      "expectedTime": "Tonight, 8:00 PM",
+      "recommendedAction": "Keep drainage channels open and postpone spraying."
+    },
+    {
+      "alertType": "Dry Soil Warning",
+      "district": "Nalgonda",
+      "severity": "Critical",
+      "expectedTime": "Next 12 hours",
+      "recommendedAction": "Deploy moisture checks and prioritize drip irrigation."
+    }
+  ],
+  "recommendations": [
+    {
+      "crop": "Paddy",
+      "recommendation": "Delay transplanting in low fields by 2 days.",
+      "reason": "Rainfall is likely to saturate soil before nursery prep is complete.",
+      "confidence": 92
+    },
+    {
+      "crop": "Millet",
+      "recommendation": "Expand millet sowing in fields with lower irrigation access.",
+      "reason": "Drying soil and strong sunlight favor short-duration crops.",
+      "confidence": 88
+    },
+    {
+      "crop": "Groundnut",
+      "recommendation": "Switch to split irrigation and monitor leaf curl daily.",
+      "reason": "Moderate heat and uneven moisture are building crop stress.",
+      "confidence": 84
+    }
+  ],
+  "notifications": [
+    {
+      "date": "2026-06-25",
+      "alert": "Heat Stress Advisory",
+      "district": "Kurnool",
+      "status": "Active"
+    },
+    {
+      "date": "2026-06-25",
+      "alert": "Rainfall Watch",
+      "district": "Madurai",
+      "status": "Watch"
+    },
+    {
+      "date": "2026-06-24",
+      "alert": "Irrigation Delay Notice",
+      "district": "Nalgonda",
+      "status": "Resolved"
+    }
+  ]
+}

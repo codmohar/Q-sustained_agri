@@ -3,6 +3,7 @@
 // ============================================================
 
 import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:flutter/services.dart';
 import '../models/models.dart';
 
@@ -11,8 +12,39 @@ class MockDataService {
   static MockDataService get instance => _instance ??= MockDataService._();
   MockDataService._();
 
+  static const String backendBaseUrl = String.fromEnvironment(
+    'QBCRP_API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8001',
+  );
+
+  Future<Map<String, dynamic>?>? _cachedRemoteData;
+
+  Future<Map<String, dynamic>?> _fetchRemoteData() async {
+    try {
+      final response = await http
+          .get(Uri.parse('$backendBaseUrl/api/mobile/data'))
+          .timeout(const Duration(seconds: 5));
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body) as Map<String, dynamic>;
+      }
+    } catch (_) {
+      // Fallback to local mock data below.
+    }
+    return null;
+  }
+
+  Future<Map<String, dynamic>?> _remoteData() {
+    return _cachedRemoteData ??= _fetchRemoteData();
+  }
+
   // ---- Climate ----
   Future<ClimateData> getClimateData() async {
+    final remote = await _remoteData();
+    if (remote != null && remote['climate'] is Map<String, dynamic>) {
+      return ClimateData.fromJson(Map<String, dynamic>.from(remote['climate'] as Map));
+    }
+
     // Return rich mock data inline (augmented from JSON)
     return ClimateData(
       location: 'New Delhi, India',
@@ -46,6 +78,13 @@ class MockDataService {
 
   // ---- Alerts ----
   Future<List<AlertItem>> getAlerts() async {
+    final remote = await _remoteData();
+    if (remote != null && remote['alerts'] is List) {
+      return (remote['alerts'] as List<dynamic>)
+          .map((e) => AlertItem.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    }
+
     return [
       AlertItem(
         id: 'alert_001',
@@ -128,6 +167,13 @@ class MockDataService {
 
   // ---- Proteins ----
   Future<List<ProteinItem>> getProteins() async {
+    final remote = await _remoteData();
+    if (remote != null && remote['proteins'] is List) {
+      return (remote['proteins'] as List<dynamic>)
+          .map((e) => ProteinItem.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    }
+
     return [
       ProteinItem(
         id: 'prot_001',
@@ -178,6 +224,13 @@ class MockDataService {
 
   // ---- Recommendations ----
   Future<List<RecommendationItem>> getRecommendations() async {
+    final remote = await _remoteData();
+    if (remote != null && remote['recommendations'] is List) {
+      return (remote['recommendations'] as List<dynamic>)
+          .map((e) => RecommendationItem.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    }
+
     return [
       RecommendationItem(
         id: 'rec_001',

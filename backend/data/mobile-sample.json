@@ -1,0 +1,268 @@
+{
+  "climate": {
+    "location": "New Delhi, India",
+    "temperature": 38.4,
+    "humidity": 72.0,
+    "rainfall": 12.3,
+    "uv_index": 8.5,
+    "wind_speed": 18.2,
+    "condition": "Partly Cloudy",
+    "risk_level": "High",
+    "risk_score": 78,
+    "hourly": [
+      { "time": "06:00", "temperature": 34.1, "humidity": 80 },
+      { "time": "09:00", "temperature": 36.8, "humidity": 75 },
+      { "time": "12:00", "temperature": 38.4, "humidity": 72 },
+      { "time": "15:00", "temperature": 40.2, "humidity": 68 },
+      { "time": "18:00", "temperature": 37.9, "humidity": 71 },
+      { "time": "21:00", "temperature": 34.5, "humidity": 78 }
+    ],
+    "daily": [
+      { "day": "Mon", "high": 40.2, "low": 28.1, "condition": "Sunny", "risk_level": "Critical" },
+      { "day": "Tue", "high": 38.5, "low": 27.8, "condition": "Partly Cloudy", "risk_level": "High" },
+      { "day": "Wed", "high": 35.3, "low": 26.4, "condition": "Cloudy", "risk_level": "Moderate" },
+      { "day": "Thu", "high": 33.1, "low": 25.9, "condition": "Rainy", "risk_level": "Moderate" },
+      { "day": "Fri", "high": 31.2, "low": 24.5, "condition": "Thunderstorm", "risk_level": "High" },
+      { "day": "Sat", "high": 29.8, "low": 23.2, "condition": "Rainy", "risk_level": "Low" },
+      { "day": "Sun", "high": 32.4, "low": 24.8, "condition": "Partly Cloudy", "risk_level": "Moderate" }
+    ]
+  },
+  "alerts": [
+    {
+      "id": "alert_001",
+      "title": "Extreme Heat Warning",
+      "description": "Temperatures expected to exceed 42 deg C in the next 48 hours. Protein denaturation risk elevated for heat-sensitive crops.",
+      "severity": "critical",
+      "type": "heat",
+      "time": "2 hours ago",
+      "is_read": false,
+      "location": "Delhi NCR Region",
+      "recommendations": [
+        "Activate heat stress protocols for greenhouse crops",
+        "Increase irrigation frequency by 30%",
+        "Apply reflective mulch to reduce soil temperature",
+        "Monitor protein biomarkers every 6 hours"
+      ]
+    },
+    {
+      "id": "alert_002",
+      "title": "Monsoon Flooding Alert",
+      "description": "Heavy rainfall predicted: 85mm in 24h. Waterlogging and nutrient leaching expected in low-lying agricultural zones.",
+      "severity": "high",
+      "type": "flood",
+      "time": "5 hours ago",
+      "is_read": false,
+      "location": "Punjab, Haryana",
+      "recommendations": [
+        "Clear drainage channels immediately",
+        "Elevate seed storage above flood level",
+        "Delay fertilizer application by 72 hours"
+      ]
+    },
+    {
+      "id": "alert_003",
+      "title": "Drought Stress Indicator",
+      "description": "Soil moisture at 18% - below optimal threshold (30%). Sensors detecting oxidative stress markers in root zones.",
+      "severity": "moderate",
+      "type": "drought",
+      "time": "12 hours ago",
+      "is_read": true,
+      "location": "Rajasthan Border Districts",
+      "recommendations": [
+        "Deploy drip irrigation immediately",
+        "Apply osmoprotectants (proline-based)",
+        "Reduce nitrogen application to prevent salt stress"
+      ]
+    },
+    {
+      "id": "alert_004",
+      "title": "Pathogen Risk Elevated",
+      "description": "Humidity-temperature combination favorable for fungal pathogen Aspergillus flavus. Aflatoxin contamination risk: HIGH.",
+      "severity": "high",
+      "type": "pathogen",
+      "time": "1 day ago",
+      "is_read": true,
+      "location": "Maharashtra",
+      "recommendations": [
+        "Apply biocontrol agents (Trichoderma spp.)",
+        "Enhance air circulation in storage facilities",
+        "Test grain samples for mycotoxins"
+      ]
+    },
+    {
+      "id": "alert_005",
+      "title": "UV Index Alert",
+      "description": "UV index reaching 11 (Extreme). Increased UV-B radiation linked to DNA damage in sensitive crop species.",
+      "severity": "moderate",
+      "type": "uv",
+      "time": "2 days ago",
+      "is_read": true,
+      "location": "All Regions",
+      "recommendations": [
+        "Apply UV-protective horticultural nets",
+        "Schedule fieldwork for early morning or evening",
+        "Monitor photosynthetic efficiency indicators"
+      ]
+    }
+  ],
+  "proteins": [
+    {
+      "id": "prot_001",
+      "name": "RuBisCO (Large Subunit)",
+      "organism": "Triticum aestivum (Wheat)",
+      "function": "Carbon fixation enzyme - primary target for heat stress in C3 plants",
+      "stability_score": 42.0,
+      "risk_level": "critical",
+      "structure": "Hexadecameric (L8S8)",
+      "climate_impacts": [
+        "Heat denaturation above 35 deg C",
+        "Reduced CO2 affinity under drought",
+        "Oxidative damage under UV-B"
+      ],
+      "metrics": {
+        "thermal_stability": 42,
+        "quantum_coherence": 31,
+        "folding_efficiency": 58,
+        "climate_resilience": 29
+      }
+    },
+    {
+      "id": "prot_002",
+      "name": "HSP70 (Heat Shock Protein)",
+      "organism": "Zea mays (Maize)",
+      "function": "Molecular chaperone - prevents protein aggregation under heat stress",
+      "stability_score": 87.0,
+      "risk_level": "low",
+      "structure": "Monomeric, 70 kDa",
+      "climate_impacts": [
+        "Upregulated under heat stress",
+        "Protects ribosomal proteins",
+        "Quantum tunneling in ATP hydrolysis"
+      ],
+      "metrics": {
+        "thermal_stability": 87,
+        "quantum_coherence": 72,
+        "folding_efficiency": 91,
+        "climate_resilience": 84
+      }
+    },
+    {
+      "id": "prot_003",
+      "name": "Ferredoxin-NADP+ Reductase",
+      "organism": "Oryza sativa (Rice)",
+      "function": "Electron transfer in photosynthetic light reactions",
+      "stability_score": 63.0,
+      "risk_level": "moderate",
+      "structure": "FAD-containing monomer, 35 kDa",
+      "climate_impacts": [
+        "Flood stress reduces electron transfer",
+        "Altered redox state under drought",
+        "Temperature-sensitive FAD binding"
+      ],
+      "metrics": {
+        "thermal_stability": 63,
+        "quantum_coherence": 68,
+        "folding_efficiency": 74,
+        "climate_resilience": 61
+      }
+    },
+    {
+      "id": "prot_004",
+      "name": "ABA Receptor (PYR1)",
+      "organism": "Arabidopsis thaliana",
+      "function": "Abscisic acid signaling - drought and stress response regulator",
+      "stability_score": 76.0,
+      "risk_level": "low",
+      "structure": "Homodimeric, START domain",
+      "climate_impacts": [
+        "Regulates stomatal closure under drought",
+        "Modulates cold acclimation",
+        "Climate-adaptive signaling hub"
+      ],
+      "metrics": {
+        "thermal_stability": 76,
+        "quantum_coherence": 65,
+        "folding_efficiency": 82,
+        "climate_resilience": 79
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec_001",
+      "title": "Deploy Quantum-Enhanced Irrigation Protocol",
+      "description": "AI-optimized irrigation scheduling using sensor data and protein stability forecasts.",
+      "category": "Water Management",
+      "priority": "critical",
+      "impact": "Reduce water usage by 35% while maintaining crop yield",
+      "steps": [
+        "Install soil moisture sensors at 15cm depth",
+        "Configure thresholds: irrigate when moisture < 25%",
+        "Enable predictive scheduling based on 7-day forecast",
+        "Monitor root protein biomarkers weekly"
+      ],
+      "timeframe": "Immediate (0-48 hours)"
+    },
+    {
+      "id": "rec_002",
+      "title": "Heat-Resilient Crop Variety Switch",
+      "description": "Transition to heat-tolerant cultivars with superior thermal stability.",
+      "category": "Crop Management",
+      "priority": "high",
+      "impact": "Increase yield by 22% under projected climate conditions",
+      "steps": [
+        "Review genomics database for heat-tolerant varieties",
+        "Source certified seeds from approved suppliers",
+        "Conduct small-scale trial plots in hottest zones",
+        "Monitor HSP70 expression levels as stress indicator"
+      ],
+      "timeframe": "Next planting season"
+    },
+    {
+      "id": "rec_003",
+      "title": "Carbon Sequestration Bio-Char Application",
+      "description": "Apply processed bio-char to enhance soil carbon and improve protein stability.",
+      "category": "Soil Management",
+      "priority": "medium",
+      "impact": "Sequester 2.3 tonnes CO2/ha annually",
+      "steps": [
+        "Prepare bio-char at 600 deg C using crop residue",
+        "Apply at 3 tonnes/ha before monsoon season",
+        "Monitor soil pH and CEC monthly",
+        "Track protein stability improvements in treated plots"
+      ],
+      "timeframe": "Within 2 weeks"
+    },
+    {
+      "id": "rec_004",
+      "title": "Mycorrhizal Bio-Inoculant Program",
+      "description": "Enhance root protein networks with fungal inoculants for drought resilience.",
+      "category": "Biological Enhancement",
+      "priority": "medium",
+      "impact": "Improve drought tolerance by 40% in treated crops",
+      "steps": [
+        "Select Glomus intraradices strains proven for target crops",
+        "Apply at transplanting or seeding (10g/plant)",
+        "Maintain soil moisture above 20% for establishment",
+        "Avoid fungicide application for 4 weeks post-inoculation"
+      ],
+      "timeframe": "Next planting cycle"
+    }
+  ],
+  "profile": {
+    "id": "usr_001",
+    "name": "Dr. Arjun Sharma",
+    "email": "arjun.sharma@qbcrp.org",
+    "role": "Senior Climate Scientist",
+    "organization": "QBCRP Research Institute",
+    "location": "New Delhi, India",
+    "avatar_url": "",
+    "join_date": "March 2023",
+    "stats": {
+      "analyses_run": 2847,
+      "alerts_resolved": 143,
+      "recommendations_applied": 89,
+      "co2_saved_tonnes": 47.3
+    }
+  }
+}
